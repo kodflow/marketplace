@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "issue-workflow",
+  "displayName": "Kodflow Issue Workflow",
+  "description": "Workflow d'issue GitLab de bout en bout : rédaction cadrée, implémentation pas à pas avec gate de commit, publication par curl",
+  "author": {
+    "name": "Kodflow"
+  },
+  "repository": "https://github.com/kodflow/marketplace",
+  "keywords": [
+    "kodflow",
+    "gitlab",
+    "issue",
+    "workflow",
+    "implementation"
+  ],
+  "mcpServers": {
+    "gitlab": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@zereight/mcp-gitlab"
+      ],
+      "env": {
+        "GITLAB_API_URL": "${GITLAB_API_URL:-https://gitlab.example.com/api/v4}",
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "${GITLAB_PERSONAL_ACCESS_TOKEN}",
+        "GITLAB_READ_ONLY_MODE": "${GITLAB_READ_ONLY_MODE:-true}"
+      }
+    }
+  }
+}
