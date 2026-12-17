@@ -46,7 +46,7 @@ pull request qui touche un plugin ou le catalogue.
   avec gate de commit et checkpoint de reprise) et `pragmatic-coder` (posture
   d'implémentation minimaliste). Ajoute une commande `post-issue` qui publie un
   draft gelé par `curl` lorsque le serveur MCP est en lecture seule, et un
-  `.mcp.json` qui enregistre ce serveur avec ses variables d'environnement en
+  déclaration `mcpServers` (dans `plugin.json`) qui enregistre ce serveur avec ses variables d'environnement en
   placeholders (`GITLAB_API_URL`, `GITLAB_PERSONAL_ACCESS_TOKEN`,
   `GITLAB_READ_ONLY_MODE`), jamais de valeur en dur.
 

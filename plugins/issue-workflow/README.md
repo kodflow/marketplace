@@ -15,7 +15,7 @@ gate de commit à chaque étape, publication.
 | Skill `implement-issue` | implémente un draft pas à pas, un gate de commit par step, checkpoint/reprise sous `.claude/progress/` |
 | Skill `pragmatic-coder` | posture d'implémentation : diffs minimaux, pas d'abstraction spéculative |
 | Commande `/issue-workflow:post-issue` | publie un draft gelé comme une vraie issue GitLab, par `curl`, après confirmation explicite |
-| `.mcp.json` | enregistre le serveur MCP `gitlab` (`@zereight/mcp-gitlab`), en lecture seule par défaut |
+| `mcpServers` dans `.claude-plugin/plugin.json` | enregistre le serveur MCP `gitlab` (`@zereight/mcp-gitlab`), en lecture seule par défaut |
 
 ## Serveur MCP `gitlab` : contrat de variables d'environnement
 

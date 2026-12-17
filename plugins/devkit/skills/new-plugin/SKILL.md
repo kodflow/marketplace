@@ -35,7 +35,6 @@ plugins/<nom>/
 ├── agents/<agent>.md            # sous-agents
 ├── workflows/<wf>.js            # workflows
 ├── hooks/hooks.json             # hooks
-├── .mcp.json                    # serveurs MCP
 └── README.md
 ```
 

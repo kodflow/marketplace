@@ -20,7 +20,7 @@ optionnel, est une liste de labels séparés par des virgules à appliquer à l'
 ## Pourquoi `curl` et pas le MCP
 
 Le serveur MCP `gitlab` est en **lecture seule** chez Kodflow (`GITLAB_READ_ONLY_MODE=true`,
-voir `.mcp.json` de ce plugin) : aucun outil de création d'issue n'y est exposé. La
+voir `mcpServers` dans le `plugin.json` de ce plugin) : aucun outil de création d'issue n'y est exposé. La
 publication passe par `curl`, exactement comme le fait la skill `review-mr` du plugin
 `go-review-panel` pour ses commentaires de MR — même mécanisme, mêmes variables
 d'environnement, pour éviter une deuxième convention de publication.

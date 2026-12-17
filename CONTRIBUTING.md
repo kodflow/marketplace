@@ -11,7 +11,7 @@ Un plugin regroupe un ou plusieurs composants Claude Code :
 | Agent | `agents/<nom>.md` | `<plugin>:<nom>` |
 | Workflow | `workflows/<nom>.js` | via l'outil Workflow |
 | Hooks | `hooks/hooks.json` | automatique |
-| Serveur MCP | `.mcp.json` | automatique |
+| Serveur MCP | clé `mcpServers` de `.claude-plugin/plugin.json` | automatique |
 
 Ces répertoires sont à la **racine du plugin**, jamais dans `.claude-plugin/`,
 qui ne contient que `plugin.json`.

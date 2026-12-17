@@ -17,18 +17,17 @@ Installed as `golang@kodflow`; its components are prefixed by the plugin name
 | Agent | `agents/code-reviewer.md` | Quality standards review |
 | Agent | `agents/performance-optimizer.md` | Performance and allocation analysis |
 | Hook | `hooks/hooks.json` | `PostToolUse` — runs `gofmt` and `goimports` on written `.go` files |
-| MCP | `.mcp.json` | `github` and `codacy` servers |
+| MCP | `mcpServers` in `.claude-plugin/plugin.json` | `github` server |
 | Reference | `GO_STANDARDS.md` | Quick reference guide |
 
 ### MCP environment variables
 
-The `.mcp.json` servers read two variables; without them the servers fail to
+The `github` server reads one variable; without it the server fails to
 start and the rest of the plugin still works.
 
 | Variable | Used by | Where to get it |
 | -------- | ------- | --------------- |
 | `GITHUB_TOKEN` | `github` server | <https://github.com/settings/tokens> |
-| `CODACY_API_TOKEN` | `codacy` server | <https://app.codacy.com/account/apiTokens> |
 
 ## Key rules
 

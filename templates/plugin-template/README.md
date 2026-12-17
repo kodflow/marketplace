@@ -28,7 +28,7 @@ Ou laisser la skill faire le travail : `/devkit:new-plugin`.
 | `agents/<nom>.md` | Sous-agent | `agents/` |
 | `workflows/<nom>.js` | Workflow | `workflows/` |
 | `hooks/hooks.json` | Hooks | `hooks/hooks.json` |
-| `.mcp.json` | Serveurs MCP | `.mcp.json` |
+| clé `mcpServers` | Serveurs MCP | `.claude-plugin/plugin.json` |
 
 Ces répertoires vont à la racine du plugin, jamais dans `.claude-plugin/`.
 
