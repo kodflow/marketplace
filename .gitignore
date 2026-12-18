@@ -196,3 +196,9 @@ docker-compose.override.yml
 !.gitkeep
 /.env
 .env
+
+# --- Marketplace Claude Code ---
+# Reglages Claude Code locaux (non versionnes)
+.claude/settings.local.json
+.claude/logs/
+.opencode
