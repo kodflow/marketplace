@@ -68,7 +68,9 @@ git checkout -b feat/<plugin>
 5. **Tester en local** (voir ci-dessous).
 6. **Documenter** : `README.md` du plugin + une ligne dans `CHANGELOG.md` +
    la ligne correspondante dans le tableau « Plugins disponibles » du README racine.
-7. **Pull request** vers `main`. La CI rejoue la validation.
+7. **Pull request** vers `develop` : la marquer prête lance la validation. `main`
+   ne reçoit que les promotions de `develop`, et tout ce qui y arrive est
+   distribué aux utilisateurs.
 
 ### Tester en local
 

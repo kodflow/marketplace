@@ -7,12 +7,9 @@ on:
     paths:
       - '.devcontainer/**'
       - '.github/workflows/devcontainer.yml'
-  pull_request:
-    branches:
-      - main
-    paths:
-      - '.devcontainer/**'
-      - '.github/workflows/devcontainer.yml'
+  # ci.yml builds the image of a promotion: the event is then a pull request,
+  # and nothing is logged in to nor pushed.
+  workflow_call:
   workflow_dispatch:
 
 env:
@@ -23,6 +20,7 @@ env:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
