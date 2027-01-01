@@ -1,0 +1,5 @@
+# job    patterns
+# Read by ci.yml (kodflow/post-commit/select): which jobs a promotion needs.
+# A change of this table runs them all.
+image    .devcontainer/**  .github/workflows/devcontainer.yml  .github/workflows/ci.yml
+other    **

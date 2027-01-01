@@ -1,0 +1,80 @@
+# Promotions: a `promote/` branch the kodflow-ci App opens to main. `promotion`,
+# the first job, fails for any other pull request, and the rest waits for it:
+# https://github.com/kodflow/post-commit/blob/main/flow/README.md
+#
+# Nothing is published here: the push to main does it (devcontainer.yml), and
+# main itself is what users install the plugins from.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  promotion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: only a promotion
+        if: >-
+          !(startsWith(github.head_ref, 'promote/')
+          && github.event.pull_request.head.repo.full_name == github.repository)
+        run: |
+          echo "::error::this pull request is not a promotion: it goes to develop"
+          exit 1
+
+  select:
+    needs: [promotion]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.select.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        uses: kodflow/post-commit/select@bf1002773f229234bf6e63c816f8c1106b1b2356 # 2026-12-29
+        with:
+          table: .github/select
+
+  checks:
+    needs: [promotion]
+    uses: ./.github/workflows/validate.yml
+
+  image:
+    needs: [select]
+    if: contains(fromJSON(needs.select.outputs.jobs), 'image')
+    # What the called job declares; on a pull request it pushes nothing.
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/devcontainer.yml
+
+  ci-main:
+    if: always()
+    needs: [promotion, select, checks, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: every job due succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        # A skipped image is green only when the selection succeeded and did not
+        # ask for it.
+        run: |
+          jq -e '
+            (.select.outputs.jobs // "[]" | fromjson | index("image") != null) as $due
+            | .promotion.result == "success" and .select.result == "success"
+              and .checks.result == "success"
+              and (.image.result == "success" or (($due | not) and .image.result == "skipped"))
+          ' <<< "$NEEDS"
